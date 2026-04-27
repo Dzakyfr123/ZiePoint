@@ -9,10 +9,11 @@ app.use(bodyParser.json());
 
 // --- KONEKSI KE MYSQL ---
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "db_sekolah",
+    host: "127.0.0.1", // ⬅️ ganti ini
+    user: "root",
+    password: "",
+    database: "db_sekolah",
+    port: 3307
 });
 
 db.connect((err) => {

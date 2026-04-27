@@ -52,7 +52,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Hapus Siswa',
             style: TextStyle(fontWeight: FontWeight.bold)),
         content: Text('Yakin ingin menghapus data "${siswa.nama}"?'),
@@ -63,9 +64,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            style:
+                ElevatedButton.styleFrom(backgroundColor: Colors.red),
             child:
-                const Text('Hapus', style: TextStyle(color: Colors.white)),
+                const Text('Hapus', style: TextStyle(color: Color.fromARGB(255, 255, 255, 255))),
           ),
         ],
       ),
@@ -99,126 +101,125 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: Color.fromARGB(255, 255, 255, 255),
       appBar: AppBar(
         title: const Text(
           'Data Siswa',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        backgroundColor: const Color(0xFF2563EB),
-        foregroundColor: Colors.white,
+        centerTitle: true,
+        backgroundColor: const Color(0xFFB4D3D9),
+        foregroundColor: Color.fromARGB(255, 255, 255, 255),
         elevation: 0,
         actions: [
           IconButton(
             onPressed: _loadData,
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'Refresh',
           ),
         ],
       ),
       body: Column(
         children: [
-          // Header biru melengkung
-          Container(
-            color: const Color(0xFF2563EB),
+          // 🔥 HEADER LEBIH PENDEK + SEARCH NAIK
+          AspectRatio(
+            aspectRatio: 16 / 5,
             child: Container(
-              decoration: const BoxDecoration(
-                color: Color(0xFFF5F7FA),
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(28),
-                  topRight: Radius.circular(28),
-                ),
-              ),
-              padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-              child: TextField(
-                controller: _searchCtrl,
-                onChanged: _search,
-                decoration: InputDecoration(
-                  hintText: 'Cari nama, kelas, atau NIS...',
-                  hintStyle: TextStyle(color: Colors.grey.shade400),
-                  prefixIcon:
-                      const Icon(Icons.search, color: Color(0xFF2563EB)),
-                  suffixIcon: _searchCtrl.text.isNotEmpty
-                      ? IconButton(
-                          icon: const Icon(Icons.clear, size: 18),
-                          onPressed: () {
-                            _searchCtrl.clear();
-                            _search('');
-                          },
-                        )
-                      : null,
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
+              color: const Color(0xFFB4D3D9),
+              child: Container(
+                margin: const EdgeInsets.only(top: 40),
+                decoration: const BoxDecoration(
+                  color: Color.fromARGB(255, 255, 255, 255),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(28),
+                    topRight: Radius.circular(28),
                   ),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                padding:
+                    const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: TextField(
+                    controller: _searchCtrl,
+                    onChanged: _search,
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(
+                        vertical: 30,
+                        horizontal: 16
+                      ),
+                      hintText: 'Cari nama, kelas, atau NIS...',
+                      hintStyle: TextStyle(fontSize: 15),
+                      prefixIcon: const Icon(Icons.search,
+                          color: Color(0xFFB4D3D9)),
+                      suffixIcon: _searchCtrl.text.isNotEmpty
+                          ? IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _searchCtrl.clear();
+                                _search('');
+                              },
+                            )
+                          : null,
+                      filled: true,
+                      fillColor: Color.fromARGB(255, 255, 255, 255),
+                      border: OutlineInputBorder(
+                        borderRadius:
+                            BorderRadius.circular(14),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
+
           // Info jumlah data
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: [
                 Text(
                   '${_filtered.length} siswa ditemukan',
-                  style: TextStyle(
-                    color: Colors.grey.shade600,
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Colors.grey.shade600,
+                  fontSize: 18),
                 ),
               ],
             ),
           ),
-          // List
+
+          // LIST
           Expanded(
             child: _isLoading
                 ? const Center(
                     child: CircularProgressIndicator(
-                        color: Color(0xFF2563EB)))
+                        color: Color(0xFFB4D3D9)))
                 : _filtered.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.school_outlined,
-                                size: 64, color: Colors.grey.shade300),
-                            const SizedBox(height: 12),
-                            Text('Belum ada data siswa',
-                                style: TextStyle(color: Colors.grey.shade400)),
-                          ],
-                        ),
-                      )
-                    : RefreshIndicator(
-                        onRefresh: _loadData,
-                        color: const Color(0xFF2563EB),
-                        child: ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-                          itemCount: _filtered.length,
-                          itemBuilder: (ctx, i) =>
-                              _buildCard(_filtered[i], i),
-                        ),
+                    ? const Center(
+                        child: Text('Belum ada data siswa',style: TextStyle(fontSize: 20),))
+                    : ListView.builder(
+                        padding: const EdgeInsets.fromLTRB(
+                            16, 0, 16, 100),
+                        itemCount: _filtered.length,
+                        itemBuilder: (ctx, i) =>
+                            _buildCard(_filtered[i], i),
                       ),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _navigateToForm(),
-        backgroundColor: const Color(0xFF2563EB),
-        foregroundColor: Colors.white,
+        backgroundColor: const Color(0xFFB4D3D9),
+        foregroundColor: Color.fromARGB(255, 255, 255, 255),
         icon: const Icon(Icons.add),
-        label: const Text('Tambah Siswa',
-            style: TextStyle(fontWeight: FontWeight.w600)),
+        label: const Text('Tambah Siswa'),
       ),
     );
   }
 
   Widget _buildCard(Siswa siswa, int index) {
     final colors = [
-      const Color(0xFF3B82F6),
+      const Color(0xFFB4D3D9),
       const Color(0xFF8B5CF6),
       const Color(0xFF10B981),
       const Color(0xFFF59E0B),
@@ -229,72 +230,36 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Color.fromARGB(255, 255, 255, 255),
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
       ),
       child: ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: CircleAvatar(
           backgroundColor: color.withOpacity(0.15),
-          radius: 26,
           child: Text(
-            siswa.nama.isNotEmpty ? siswa.nama[0].toUpperCase() : '?',
+            siswa.nama.isNotEmpty
+                ? siswa.nama[0].toUpperCase()
+                : '?',
             style: TextStyle(
               color: color,
               fontWeight: FontWeight.bold,
-              fontSize: 18,
             ),
           ),
         ),
-        title: Text(
-          siswa.nama,
-          style: const TextStyle(
-              fontWeight: FontWeight.w600, fontSize: 15),
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                Icon(Icons.class_outlined,
-                    size: 13, color: Colors.grey.shade500),
-                const SizedBox(width: 4),
-                Text(siswa.kelas,
-                    style: TextStyle(
-                        color: Colors.grey.shade600, fontSize: 13)),
-                const SizedBox(width: 12),
-                Icon(Icons.badge_outlined,
-                    size: 13, color: Colors.grey.shade500),
-                const SizedBox(width: 4),
-                Text(siswa.nis,
-                    style: TextStyle(
-                        color: Colors.grey.shade600, fontSize: 13)),
-              ],
-            ),
-          ],
-        ),
+        title: Text(siswa.nama),
+        subtitle: Text('${siswa.kelas} • ${siswa.nis}'),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
               icon: const Icon(Icons.edit_outlined,
-                  color: Color(0xFF2563EB), size: 22),
-              tooltip: 'Edit',
-              onPressed: () => _navigateToForm(siswa: siswa),
+                  color: Color(0xFFB4D3D9)),
+              onPressed: () =>
+                  _navigateToForm(siswa: siswa),
             ),
             IconButton(
               icon: const Icon(Icons.delete_outline,
-                  color: Colors.red, size: 22),
-              tooltip: 'Hapus',
+                  color: Colors.red),
               onPressed: () => _delete(siswa),
             ),
           ],

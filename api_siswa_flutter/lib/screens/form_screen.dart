@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart'; // 🔥 WAJIB untuk formatter
 import '../models/siswa.dart';
 import '../services/api_service.dart';
 
 class FormScreen extends StatefulWidget {
-  final Siswa? siswa; // null = tambah baru, ada isi = edit
+  final Siswa? siswa;
 
   const FormScreen({super.key, this.siswa});
 
@@ -72,11 +73,12 @@ class _FormScreenState extends State<FormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F7FA),
+      backgroundColor: const Color(0xFFF2EAE0),
       appBar: AppBar(
         title: Text(isEdit ? 'Edit Siswa' : 'Tambah Siswa'),
-        backgroundColor: const Color(0xFF2563EB),
-        foregroundColor: Colors.white,
+        centerTitle: true,
+        backgroundColor: const Color(0xFFB4D3D9),
+        foregroundColor: const Color(0xFFF2EAE0),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -98,6 +100,7 @@ class _FormScreenState extends State<FormScreen> {
                       validator: (v) =>
                           v!.isEmpty ? 'Nama tidak boleh kosong' : null,
                     ),
+
                     const SizedBox(height: 20),
                     _buildLabel('Kelas'),
                     _buildTextField(
@@ -107,6 +110,7 @@ class _FormScreenState extends State<FormScreen> {
                       validator: (v) =>
                           v!.isEmpty ? 'Kelas tidak boleh kosong' : null,
                     ),
+
                     const SizedBox(height: 20),
                     _buildLabel('NIS'),
                     _buildTextField(
@@ -114,32 +118,37 @@ class _FormScreenState extends State<FormScreen> {
                       hint: 'Contoh: 2024001',
                       icon: Icons.badge_outlined,
                       keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+                        LengthLimitingTextInputFormatter(10), // opsional
+                      ],
                       validator: (v) =>
                           v!.isEmpty ? 'NIS tidak boleh kosong' : null,
                     ),
                   ],
                 ),
               ),
+
               const SizedBox(height: 28),
+
               SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _submit,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
-                    foregroundColor: Colors.white,
+                    backgroundColor: const Color(0xFFB4D3D9),
+                    foregroundColor: const Color(0xFFF2EAE0),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    elevation: 2,
                   ),
                   child: _isLoading
                       ? const SizedBox(
                           height: 22,
                           width: 22,
                           child: CircularProgressIndicator(
-                            color: Colors.white,
+                            color: Color(0xFFF2EAE0),
                             strokeWidth: 2.5,
                           ),
                         )
@@ -164,7 +173,7 @@ class _FormScreenState extends State<FormScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: const Color(0xFFF2EAE0),
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
@@ -198,17 +207,19 @@ class _FormScreenState extends State<FormScreen> {
     required IconData icon,
     TextInputType keyboardType = TextInputType.text,
     String? Function(String?)? validator,
+    List<TextInputFormatter>? inputFormatters, // 🔥 tambahan
   }) {
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
       validator: validator,
+      inputFormatters: inputFormatters, // 🔥 dipakai di sini
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(color: Colors.grey.shade400),
-        prefixIcon: Icon(icon, color: const Color(0xFF2563EB), size: 20),
+        hintStyle: TextStyle(color: const Color.fromARGB(255, 255, 255, 255)),
+        prefixIcon: Icon(icon, color: const Color(0xFFB4D3D9), size: 20),
         filled: true,
-        fillColor: const Color(0xFFF9FAFB),
+        fillColor: const Color(0xFFF2EAE0),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: Colors.grey.shade200),
@@ -219,7 +230,7 @@ class _FormScreenState extends State<FormScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF2563EB), width: 2),
+          borderSide: const BorderSide(color: Color(0xFFB4D3D9), width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
